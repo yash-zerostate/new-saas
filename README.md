@@ -24,6 +24,13 @@ npm run dev                  # http://localhost:3002
 3. **Backend CORS:** add this site's URL to `ALLOWED_ORIGIN` on the Render backend (comma-separated, next to the existing sites). Without it, login, signup, contact and leads fail.
 4. **Preta v5 dashboard:** register the site's domain (the host of `NEXT_PUBLIC_SITE_URL`), with the context cookie `preta_ctx` and the backend's public key for the signed context. Until then, the v5 loader's config for this domain is empty.
 
+## Signed context key (`preta_ctx`)
+The JWT in the `preta_ctx` cookie is signed by **saas-backend** (`PRETA_PRIVATE_KEY`, RS256), not by this site. The backend is shared with saas tan and saas_nextjs, so all three use the same key pair.
+- `preta-public.pem` in this repo is that backend's **public** key: paste it into the v5 dashboard when you register the site. It is safe to commit.
+- The private key lives only in the backend's env (Render). Never put it here.
+- Do not use `saas_nextjs/preta-public.pem`: that is an older pair, from before signing moved to the backend.
+- If the backend's key is ever rotated, replace `preta-public.pem` and update it in every dashboard that has these sites.
+
 ## Where Preta is wired
 - `src/lib/site.js`: site URL/domain and the v5 loader + API URLs (from env).
 - `src/app/layout.js`: the two loader tags (`/config?d=` first, then `/l/pretaloader.js`). The order matters; see the comments there.

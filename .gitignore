@@ -42,3 +42,5 @@ next-env.d.ts
 
 # but keep the template
 !.env.example
+# the backend's PUBLIC key for preta_ctx (safe to commit; the private key stays in saas-backend env)
+!preta-public.pem
