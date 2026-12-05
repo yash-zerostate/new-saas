@@ -26,9 +26,9 @@ npm run dev                  # http://localhost:3002
 
 ## Signed context key (`preta_ctx`)
 The JWT in the `preta_ctx` cookie is signed by **saas-backend** (`PRETA_PRIVATE_KEY`, RS256), not by this site. The backend is shared with saas tan and saas_nextjs, so all three use the same key pair.
-- `preta-public.pem` in this repo is that backend's **public** key: paste it into the v5 dashboard when you register the site. It is safe to commit.
+- `preta-public.pem` in this repo is the **public** key of the pair the live backend on Render signs with (SHA-256 of the key starts `bebf737b`; the same key is registered for the working saas tan / saas_nextjs companies). Paste it into the v5 dashboard when you register the site. It is safe to commit.
 - The private key lives only in the backend's env (Render). Never put it here.
-- Do not use `saas_nextjs/preta-public.pem`: that is an older pair, from before signing moved to the backend.
+- Watch out: the local `saas-backend/.env` and `saas-backend/public.pem` hold a **different** pair (`e6a11f7d`), which Render does not use. A dashboard given that key reports "The signature does not match your public key".
 - If the backend's key is ever rotated, replace `preta-public.pem` and update it in every dashboard that has these sites.
 
 ## Where Preta is wired
