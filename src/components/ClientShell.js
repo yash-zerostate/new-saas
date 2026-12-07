@@ -9,6 +9,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { startSession } from "@/lib/session";
 import { trackButtonClicks } from "@/lib/analytics";
+import { PretaGateProvider } from "@preta/react";
+import { PRETA_LOADER } from "@/lib/site";
 
 export default function ClientShell({ children }) {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -36,9 +38,11 @@ export default function ClientShell({ children }) {
       enableSystem
       disableTransitionOnChange
     >
+      <PretaGateProvider loader={PRETA_LOADER} ctxCookie="preta_ctx">
       <Navbar isScrolled={isScrolled} mounted={mounted} />
       {children}
       <Footer />
+      </PretaGateProvider>
     </ThemeProvider>
   );
 }

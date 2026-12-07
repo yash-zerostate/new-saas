@@ -1,6 +1,8 @@
 "use client";
 
+
 import { useState, useEffect } from "react";
+import { PretaGate } from "@preta/react";
 
 import HeroSection from "@/components/HeroSection";
 import LogoSection from "@/components/LogoSection";
@@ -57,7 +59,9 @@ export default function LandingPage() {
         <FAQSection />
 
         {/* CTA Section */}
+          <PretaGate id="home_cta">
         <CTASection />
+        </PretaGate>
       </main>
     </>
   );
